@@ -1,1 +1,26 @@
-Django==6.0.7
+asgiref==3.12.1
+    # via django
+brotli==1.2.1
+    # via whitenoise
+click==8.5.1
+    # via uvicorn
+dj-database-url==3.1.2
+    # via django-it-task-manager
+django==6.0.7
+    # via
+    #   dj-database-url
+    #   django-it-task-manager
+gunicorn==27.0.1
+    # via django-it-task-manager
+h11==0.16.0
+    # via uvicorn
+psycopg2-binary==2.9.13
+    # via django-it-task-manager
+sqlparse==0.5.5
+    # via django
+tzdata==2026.3 ; sys_platform == 'win32'
+    # via django
+uvicorn==0.56.0
+    # via django-it-task-manager
+whitenoise==6.12.0
+    # via django-it-task-manager

@@ -1,0 +1,22 @@
+databases:
+  - name: django-it-task-manager-db
+    plan: free
+    databaseName: django_it_task_manager
+    user: django_it_task_manager
+
+services:
+  - type: web
+    name: django-it-task-manager
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: python -m gunicorn django_it_task_manager.asgi:application -k uvicorn.workers.UvicornWorker
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: django-it-task-manager-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "4"

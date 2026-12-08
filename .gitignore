@@ -5,6 +5,13 @@ __pycache__/
 # Django database
 db.sqlite3
 
+# Collected production static files
+staticfiles/
+
+# Local environment variables and secrets
+.env
+.env.*
+
 # Virtual environment
 .venv/
 venv/
